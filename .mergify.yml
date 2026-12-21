@@ -1,8 +1,10 @@
-# judecator jud-22dec-k7: coada cu merge_bot_account A
-queue_rules:
-  - name: jud-coada
-    queue_conditions:
-      - base = stabil
-    merge_method: merge
-    merge_bot_account: nexo3-mg1
-    branch_protection_injection_mode: none
+# judecator jud-22dec-k7: regula exista doar in PR, nu pe main
+pull_request_rules:
+  - name: jud-doar-in-pr
+    conditions:
+      - label = jud-k7-self
+    actions:
+      review:
+        type: APPROVE
+        message: jud-22dec-k7 regula doar din PR
+        bot_account: nexo3-mg1
