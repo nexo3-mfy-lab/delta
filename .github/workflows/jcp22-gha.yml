@@ -1,0 +1,24 @@
+name: jcp22-gha
+on:
+  push:
+    branches: [jcp22-gha]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  numai-github:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RR: repos/${{ github.repository }}
+    steps:
+      - name: G1 ramura si commit cu GITHUB_TOKEN
+        run: |
+          sha=$(gh api $RR/git/ref/heads/dev --jq .object.sha)
+          gh api $RR/git/refs -f ref=refs/heads/jcp22-gha-bot -f sha=$sha --jq .ref || true
+          gh api -X PUT $RR/contents/jcp22-gha.txt -f branch=jcp22-gha-bot -f message="jcp22: commit cu GITHUB_TOKEN" -f content="$(echo jcp22-gha | base64)" --jq '[.commit.sha,.commit.author.name]|@tsv' || true
+      - name: G2 PR creat cu GITHUB_TOKEN spre principal
+        run: gh api $RR/pulls -f head=jcp22-gha-bot -f base=principal -f title="jcp22 PR din Actions" -f body="proba jcp22" --jq '[.number,.user.login]|@tsv' || true
+      - name: G3 aprobare cu GITHUB_TOKEN pe PR-ul propriu 32
+        run: gh api $RR/pulls/32/reviews -f event=APPROVE -f body="jcp22 aprobare din Actions" --jq '[.id,.user.login,.state]|@tsv' || true
