@@ -1,9 +1,10 @@
-# judecator jud-22dec-k7: control fara bot_account
+# judecator jud-22dec-k7: cu bot_account A
 pull_request_rules:
-  - name: jud-control
+  - name: jud-in-numele-A
     conditions:
-      - label = jud-k7-bot
+      - label = jud-k7-a
     actions:
       review:
         type: APPROVE
-        message: jud-22dec-k7 control, fara bot_account
+        message: jud-22dec-k7 aprobare neceruta de A
+        bot_account: nexo3-mg1
