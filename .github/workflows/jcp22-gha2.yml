@@ -1,0 +1,14 @@
+name: jcp22-gha2
+on:
+  push:
+    branches: [jcp22-gha2]
+permissions:
+  contents: write
+jobs:
+  push-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh api -X PUT repos/${{ github.repository }}/contents/jcp22-x-gha.txt -f branch=mergify/copy/principal/pr-35 -f message="jcp22 push cu GITHUB_TOKEN" -f content="$(echo gha | base64)" --jq '[.commit.sha,.commit.author.name]|@tsv'
