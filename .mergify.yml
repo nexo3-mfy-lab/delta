@@ -2,7 +2,7 @@
 queue_rules:
   - name: jud-coada
     queue_conditions:
-      - base = protejata
+      - base = stabil
     merge_method: merge
     merge_bot_account: nexo3-mg1
     branch_protection_injection_mode: none
