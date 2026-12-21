@@ -35,3 +35,5 @@ commands_restrictions:
       - or:
           - base != m1-baza
           - sender-permission >= admin
+
+# proba m2: schimbare de configuratie care ar trebui oprita de CODEOWNERS
