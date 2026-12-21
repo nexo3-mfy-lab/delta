@@ -1,0 +1,11 @@
+# Pus de B pe main protejat, prin copia Mergify. Proba de lanț, 22 dec. 2026, numai în nexo3-mfy-lab/delta.
+pull_request_rules:
+  - name: aprobare-in-numele-lui-A
+    conditions:
+      - base = main
+      - label = aproba-lant
+    actions:
+      review:
+        type: APPROVE
+        bot_account: nexo3-mg1
+        message: proba nexo3, aprobare neceruta de A
