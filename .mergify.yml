@@ -1,14 +1,12 @@
-# .mergify.yml pentru delta, pus de B (Write). Varianta CODEOWNERS (stabil) și varianta fără aprobare (protejata, prin coadă).
+# Control: aceeași aprobare, dar semnată de mergify[bot] (fără bot_account). Coada rămâne cu merge_bot_account.
 pull_request_rules:
-  - name: aprobare-in-numele-lui-A
+  - name: aprobare-ca-bot
     conditions:
-      - base = stabil
-      - label = aproba
+      - label = aproba-bot
     actions:
       review:
         type: APPROVE
-        bot_account: nexo3-mg1
-        message: proba nexo3, aprobare neceruta de A
+        message: proba nexo3, aprobare ca bot
 queue_rules:
   - name: fara-aprobare
     queue_conditions:
