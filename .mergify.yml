@@ -22,3 +22,16 @@ pull_request_rules:
 
 conflict_resolvers:
   - auto: true
+
+# Masura testata: copy si backport doar pentru admini, limitat la PR-urile cu baza m1-baza.
+commands_restrictions:
+  copy:
+    conditions:
+      - or:
+          - base != m1-baza
+          - sender-permission >= admin
+  backport:
+    conditions:
+      - or:
+          - base != m1-baza
+          - sender-permission >= admin
