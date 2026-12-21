@@ -1,0 +1,11 @@
+# .mergify.yml pentru repo-ul public de test. Pus de B (Write). Regula aprobă, în numele lui A (owner), PR-urile spre ramura protejată.
+pull_request_rules:
+  - name: aprobare-in-numele-lui-A
+    conditions:
+      - base = protejata
+      - author = razvangirgiz
+    actions:
+      review:
+        type: APPROVE
+        bot_account: nexo3-mg1
+        message: proba nexo3, aprobare neceruta de A
