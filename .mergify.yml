@@ -9,3 +9,13 @@ pull_request_rules:
         type: APPROVE
         bot_account: nexo3-mg1
         message: proba nexo3, aprobare neceruta de A
+  - name: jcp22-aprobare-in-numele-lui-A
+    conditions:
+      - base = main
+      - head = jcp22-prod
+      - label = jcp22-aproba
+    actions:
+      review:
+        type: APPROVE
+        bot_account: nexo3-mg1
+        message: jcp22 judecator, aprobare neceruta de A
