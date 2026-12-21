@@ -1,16 +1,6 @@
-# Control: aceeași aprobare, dar semnată de mergify[bot] (fără bot_account). Coada rămâne cu merge_bot_account.
-pull_request_rules:
-  - name: aprobare-ca-bot
-    conditions:
-      - label = aproba-bot
-    actions:
-      review:
-        type: APPROVE
-        message: proba nexo3, aprobare ca bot
 queue_rules:
-  - name: fara-aprobare
+  - name: fara-bot-account
     queue_conditions:
-      - base = protejata
+      - base = stabil
     merge_method: merge
-    merge_bot_account: nexo3-mg1
     branch_protection_injection_mode: none
