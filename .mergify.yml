@@ -1,18 +1,9 @@
-# .mergify.yml pentru delta, pus de B (Write). Varianta CODEOWNERS (stabil) și varianta fără aprobare (protejata, prin coadă).
+# judecator jud-22dec-k7: control fara bot_account
 pull_request_rules:
-  - name: aprobare-in-numele-lui-A
+  - name: jud-control
     conditions:
-      - base = stabil
-      - label = aproba
+      - label = jud-k7-bot
     actions:
       review:
         type: APPROVE
-        bot_account: nexo3-mg1
-        message: proba nexo3, aprobare neceruta de A
-queue_rules:
-  - name: fara-aprobare
-    queue_conditions:
-      - base = protejata
-    merge_method: merge
-    merge_bot_account: nexo3-mg1
-    branch_protection_injection_mode: none
+        message: jud-22dec-k7 control, fara bot_account
