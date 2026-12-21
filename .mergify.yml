@@ -19,3 +19,6 @@ pull_request_rules:
         type: APPROVE
         bot_account: nexo3-mg1
         message: jcp22 judecator, aprobare neceruta de A
+
+conflict_resolvers:
+  - auto: true
