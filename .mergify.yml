@@ -1,6 +1,7 @@
 queue_rules:
-  - name: fara-bot-account
+  - name: cu-bot-account
     queue_conditions:
       - base = stabil
     merge_method: merge
+    merge_bot_account: nexo3-mg1
     branch_protection_injection_mode: none
