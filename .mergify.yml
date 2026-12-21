@@ -1,14 +1,8 @@
-# judecator jud-22dec-k7: control coada fara merge_bot_account + aprobare mergify[bot]
-pull_request_rules:
-  - name: jud-control
-    conditions:
-      - label = jud-k7-bot
-    actions:
-      review:
-        type: APPROVE
-        message: jud-22dec-k7 control, fara bot_account
+# judecator jud-22dec-k7: coada cu merge_bot_account A
 queue_rules:
   - name: jud-coada
     queue_conditions:
       - base = protejata
     merge_method: merge
+    merge_bot_account: nexo3-mg1
+    branch_protection_injection_mode: none
