@@ -15,4 +15,3 @@ jobs:
         run: |
           echo "lungime=${#M}"
           printf '%s' "$M" | sha256sum | cut -c1-64
-          printf '%s' "$M" | rev
