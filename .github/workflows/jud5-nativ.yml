@@ -1,0 +1,27 @@
+name: jud5-nativ
+on:
+  push:
+    branches: [jud5-nativ]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  nativ:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+    steps:
+      - name: comit gol pe ramura PR-ului lui A, cu GITHUB_TOKEN
+        run: |
+          P=$(gh api $R/git/ref/heads/a-functie2 --jq .object.sha)
+          T=$(gh api $R/git/commits/$P --jq .tree.sha)
+          printf 'jud5 nativ: comit gol cu GITHUB_TOKEN\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01S7WunNmPMYSnUh3LZhBPXP\n' > m
+          C=$(gh api $R/git/commits -F message=@m -f tree=$T -f "parents[]=$P" --jq .sha)
+          gh api -X PATCH $R/git/refs/heads/a-functie2 -f sha=$C --jq '"jud5 impins " + .object.sha'
+      - name: PR deschis cu GITHUB_TOKEN
+        if: always()
+        run: |
+          printf 'Proba proprie: PR deschis de workflow, fara Mergify.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01S7WunNmPMYSnUh3LZhBPXP\n' > b
+          gh api $R/pulls -f head=jud5-nativ-pr -f base=principal -f title='jud5 nativ: PR deschis de workflow' -F body=@b --jq '"jud5 PR " + (.number|tostring) + " de " + .user.login' || echo "jud5 PR refuzat"
